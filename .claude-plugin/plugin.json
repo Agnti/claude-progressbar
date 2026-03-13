@@ -1,0 +1,6 @@
+{
+  "name": "progressbar",
+  "version": "0.1.0",
+  "description": "Unified progress bar for Claude Code — context window, plan steps, milestones, and session activity in the status line.",
+  "author": "AGNTI <stephen@agnti.co>"
+}
