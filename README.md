@@ -1,6 +1,8 @@
 # claude-progressbar
 
-A status line for Claude Code. See your context window, session activity, cost, and time — always visible, zero setup.
+A status line for Claude Code. Context window, plan progress, milestones, session activity, cost, and time — always visible, zero config.
+
+Free. Open source. Share it with everyone.
 
 ```
 CTX [████░░░░░░░░░░░░░░░░] 22%  ⚙ 15 calls · 4 files  $0.47 2m
@@ -15,7 +17,7 @@ CTX [████████████████░░░░] 78%  ★ 3/7 
 git clone https://github.com/Agnti/claude-progressbar.git ~/.claude/plugins/progressbar
 ```
 
-Then add the status line to `~/.claude/settings.json`:
+Add the status line to `~/.claude/settings.json`:
 
 ```json
 {
@@ -26,41 +28,25 @@ Then add the status line to `~/.claude/settings.json`:
 }
 ```
 
-Restart Claude Code. Done.
+Restart Claude Code. That's it.
 
-## What You Get (Free)
+## What It Shows
 
 | Feature | Display |
 |---------|---------|
 | Context window | `CTX [████░░░░] 42%` — green / yellow / red |
+| Plan steps | `▸ 5/12 steps` — auto-detects `.claude/plans/*.md` checkboxes |
+| Milestones | `★ 3/7 DB migration` — set with `/progress` |
 | Activity | `⚙ 42 calls · 3 files` |
 | Cost | `$1.23` |
 | Session time | `4m` |
 
-The context bar turns yellow at 50%, red at 75%, and flashes `⚠ COMPACT` above 85% so you know when to wrap up.
+Priority: milestone > plan > activity. Context bar always shows.
 
-## Unlock Plan Tracking + Milestones
+The bar turns yellow at 50%, red at 75%, and flashes `⚠ COMPACT` above 85%.
 
-The licensed tier adds automatic plan step detection and manual milestones.
+## Milestones
 
-1. Get a key at [agnti.gumroad.com/l/progressbar](https://agnti.gumroad.com/l/progressbar)
-2. Activate it:
-   ```bash
-   echo "CPBAR-xxxx-xxxx" > ~/.claude/progressbar.license
-   ```
-3. Restart Claude Code.
-
-| Feature | Free | Licensed |
-|---------|------|----------|
-| Context bar | ✓ | ✓ |
-| Activity counter | ✓ | ✓ |
-| Cost + duration | ✓ | ✓ |
-| Plan step tracking | — | ✓ |
-| Milestones (`/progress`) | — | ✓ |
-
-**Plan tracking** auto-detects checkboxes in `.claude/plans/*.md` and shows `▸ 5/12 steps` as you work through them.
-
-**Milestones** let you set custom progress markers:
 ```
 /progress 3/7 Migrating schema
 /progress reset
@@ -69,7 +55,13 @@ The licensed tier adds automatic plan step detection and manual milestones.
 
 ## Cross-Platform
 
-Pure Node.js — Mac, Linux, Windows. No bash, no jq, no dependencies. Respects `NO_COLOR`.
+Pure Node.js — Mac, Linux, Windows. No dependencies. Respects `NO_COLOR`.
+
+## Support
+
+This is free and always will be. If it saves you time and you want to throw a few bucks our way:
+
+[agnti.gumroad.com/l/progressbar](https://agnti.gumroad.com/l/progressbar)
 
 ## License
 

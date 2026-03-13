@@ -12,7 +12,8 @@
     ".claude-plugin",
     "hooks",
     "commands",
-    "scripts",
+    "scripts/statusline.js",
+    "scripts/set-progress.js",
     "lib",
     "README.md",
     "LICENSE"

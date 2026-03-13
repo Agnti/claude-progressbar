@@ -4,7 +4,6 @@
 const fs = require('fs');
 const path = require('path');
 const { DEFAULT_STATE, readState, writeState, deleteState } = require('../lib/state.js');
-const { validateLicense } = require('../lib/license.js');
 const { readUsage, writeUsage, shouldPromptReview, markReviewPrompted } = require('../lib/usage.js');
 
 const MAX_FILES = 50;
@@ -94,9 +93,6 @@ function readStdin() {
       const state = deepClone(DEFAULT_STATE);
       state.session_id = sessionId;
       state.activity.session_start = new Date().toISOString();
-
-      // Validate license
-      state.licensed = validateLicense();
 
       // Scan for plan files
       const plan = scanPlanFile(projectDir);

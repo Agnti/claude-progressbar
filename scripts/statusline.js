@@ -100,15 +100,14 @@ if (isWarning) {
   zone1 = `CTX ${c(ctxClr, ctxPct + '%')}`;
 }
 
-// Zone 2: Primary indicator (priority: licensed milestone > licensed plan > activity)
+// Zone 2: Primary indicator (priority: milestone > plan > activity)
 let zone2 = '';
 if (state) {
-  const licensed = !!state.licensed;
-  if (licensed && state.milestone) {
+  if (state.milestone) {
     const m = state.milestone;
     const label = m.label ? ` ${truncate(m.label, 25)}` : '';
     zone2 = c(CYAN + BOLD, `★ ${m.current}/${m.total}`) + c(WHITE, label);
-  } else if (licensed && state.plan && state.plan.total_steps > 0) {
+  } else if (state.plan && state.plan.total_steps > 0) {
     zone2 = c(CYAN, `▸ ${state.plan.completed_steps}/${state.plan.total_steps} steps`);
   } else {
     const a = state.activity || {};

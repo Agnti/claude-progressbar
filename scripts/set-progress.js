@@ -2,7 +2,6 @@
 'use strict';
 
 const { DEFAULT_STATE, readState, writeState } = require('../lib/state.js');
-const { isFeatureUnlocked } = require('../lib/license.js');
 
 const sessionId = process.env.SESSION_ID || 'default';
 const args = process.argv.slice(2);
@@ -66,13 +65,6 @@ if (isNaN(current) || isNaN(total) || total <= 0) {
   console.error('       set-progress reset');
   console.error('       set-progress status');
   process.exit(1);
-}
-
-if (!isFeatureUnlocked(sessionId)) {
-  console.log('Milestones require a license key.');
-  console.log('Add your key to ~/.claude/progressbar.license');
-  console.log('Get one at: https://agnti.gumroad.com/l/progressbar');
-  process.exit(0);
 }
 
 let state = readState(sessionId);
